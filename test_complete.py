@@ -5,7 +5,7 @@ from speech import text_to_speech
 text = input("Enter text: ")
 
 
-# Emotion detection
+
 emotion = detect_emotion(text)
 
 
@@ -17,7 +17,7 @@ print("Confidence:",
 print("--------------------")
 
 
-# Text to speech
+
 audio = text_to_speech(text)
 
 
