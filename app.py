@@ -5,21 +5,12 @@ import plotly.express as px
 from emotion import detect_emotion, get_all_emotions
 from speech import text_to_speech
 
-
-# ---------------------------------
-# Page Configuration
-# ---------------------------------
-
 st.set_page_config(
     page_title="Emotion Based TTS",
     page_icon="😊",
     layout="wide"
 )
 
-
-# ---------------------------------
-# Custom CSS Styling
-# ---------------------------------
 
 st.markdown(
     """
@@ -63,11 +54,6 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
-
-# ---------------------------------
-# Sidebar
-# ---------------------------------
 
 with st.sidebar:
 
@@ -121,9 +107,6 @@ with st.sidebar:
     )
 
 
-# ---------------------------------
-# Emotion Icons
-# ---------------------------------
 
 emotion_icons = {
 
@@ -137,10 +120,6 @@ emotion_icons = {
 
 }
 
-
-# ---------------------------------
-# Header
-# ---------------------------------
 
 st.title(
     "😊 Emotion Based Text-to-Speech Converter"
@@ -160,10 +139,6 @@ st.markdown(
 
 st.divider()
 
-
-# ---------------------------------
-# Feature Cards
-# ---------------------------------
 
 col1, col2, col3 = st.columns(3)
 
@@ -189,10 +164,6 @@ with col3:
 st.divider()
 
 
-# ---------------------------------
-# Text Input
-# ---------------------------------
-
 st.subheader(
     "📝 Enter Your Text"
 )
@@ -206,11 +177,6 @@ text = st.text_area(
 )
 
 
-
-# ---------------------------------
-# Analyze Button
-# ---------------------------------
-
 if st.button("🔍 Analyze & Speak"):
 
 
@@ -222,11 +188,6 @@ if st.button("🔍 Analyze & Speak"):
 
 
     else:
-
-
-        # -----------------------------
-        # Emotion Detection
-        # -----------------------------
 
         result = detect_emotion(text)
 
@@ -240,11 +201,6 @@ if st.button("🔍 Analyze & Speak"):
             emotion,
             "🙂"
         )
-
-
-        # -----------------------------
-        # Emotion Display
-        # -----------------------------
 
         st.subheader(
             "Detected Emotion"
@@ -271,11 +227,6 @@ if st.button("🔍 Analyze & Speak"):
         st.progress(
             float(confidence)
         )
-
-
-        # -----------------------------
-        # Chart
-        # -----------------------------
 
         st.subheader(
             "📊 Emotion Probability Analysis"
@@ -314,11 +265,6 @@ if st.button("🔍 Analyze & Speak"):
             use_container_width=True
         )
 
-
-        # -----------------------------
-        # Text To Speech
-        # -----------------------------
-
         st.subheader(
             "🔊 Generated Speech"
         )
@@ -331,9 +277,6 @@ if st.button("🔍 Analyze & Speak"):
             audio_file
         )
 
-
-        # Download Button
-
         with open(audio_file, "rb") as file:
 
             st.download_button(
@@ -342,11 +285,6 @@ if st.button("🔍 Analyze & Speak"):
                 file_name="emotion_speech.mp3",
                 mime="audio/mp3"
             )
-
-
-# ---------------------------------
-# Footer
-# ---------------------------------
 
 st.divider()
 
